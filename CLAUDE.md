@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Instructions for Claude Code and every Myagdi agent working in this repository. Read this file first, every time.
+Instructions for Claude Code and every Duo agent working in this repository. Read this file first, every time.
 
 ## Source of truth
 
@@ -11,7 +11,7 @@ Read it before starting work if your tools can open it. Work only on backlog ite
 
 ## What this repo is
 
-The front ends for Myagdi (working name; the current site is "Duo" at duo.myagdi.io), a Singapore startup building an AI valuation model for Chinese calligraphy plus a small curated marketplace. Founder: Umesh. Expert: calligrapher Kee Meng Cheng. Backend: `umeshroka/duo-backend` (moving from Express to Python FastAPI).
+The front ends for Duo (duo.myagdi.io; the name for now), a Singapore startup building an AI valuation model for Chinese calligraphy plus a small curated marketplace. Founder: Umesh. Expert: calligrapher Kee Meng Cheng. Backend: `umeshroka/duo-backend` (moving from Express to Python FastAPI).
 
 **Current state (main branch):** React 19 SPA (Vite 6, React Router 7, Tailwind 4, plain JS), deployed on Vercel. This is the live marketplace.
 
@@ -27,8 +27,8 @@ Each app deploys to Vercel as its own project from this repo.
 
 ## Rules for every agent and session
 
-- **Never push to `main`. Never merge.** Work on a branch named `agent/<backlog-id>-<short-slug>`, push it, and leave the pull request for Umesh. Only Umesh merges.
-- **One backlog item per branch, small diffs.** Split big items into pull-request-sized pieces.
+- **Never push to `main`. Never merge.** Work on a branch named `agent/<backlog-id>-c<chunk>-<short-slug>`, push it, and leave the pull request for Umesh. Only Umesh merges.
+- **One small chunk per branch.** Each backlog item is split into chunks of one concern each (aim for under about 300 changed lines), listed under the item in the HQ doc. Chunks of the same item stack: build on the previous unmerged chunk's branch, at most 3 unmerged branches per repo. Umesh merges them in order with "Create a merge commit" (not squash), so stacked branches stay clean.
 - **Checks with every change:** lint passes with zero warnings; add tests once a test setup exists; the build succeeds.
 - **No production access.** Never use or commit real credentials. Point at a local or throwaway backend.
 - **Never invent** artwork facts, prices, attributions, artist details or copy claims. Content comes from the database or from Umesh.
