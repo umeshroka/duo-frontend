@@ -3,11 +3,17 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:marketplace": "npm run dev --workspace=apps/marketplace",
+    "build:marketplace": "npm run build --workspace=apps/marketplace",
+    "lint:marketplace": "npm run lint --workspace=apps/marketplace"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.0.17",
