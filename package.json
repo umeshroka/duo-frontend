@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "packages/*"
   ],
   "scripts": {
     "dev": "vite",
@@ -13,7 +14,8 @@
     "preview": "vite preview",
     "dev:marketplace": "npm run dev --workspace=apps/marketplace",
     "build:marketplace": "npm run build --workspace=apps/marketplace",
-    "lint:marketplace": "npm run lint --workspace=apps/marketplace"
+    "lint:marketplace": "npm run lint --workspace=apps/marketplace",
+    "test:ui": "npm test --workspace=packages/ui"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.0.17",

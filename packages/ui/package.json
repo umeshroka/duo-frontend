@@ -1,0 +1,13 @@
+{
+  "name": "@duo/ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./tokens.js",
+    "./tokens.css": "./tokens.css"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
