@@ -48,6 +48,10 @@ Each app deploys to Vercel as its own project from this repo.
 - The root `npm run lint` covers the SPA and `packages/`; `apps/` has its own lint config.
 - Shared tokens (`packages/ui`): test with `npm run test:ui` (Node's built-in test runner, no extra library). Change colours or fonts in both `tokens.js` and `tokens.css`.
 
+## Automatic checks (CI)
+
+- `.github/workflows/checks.yml` runs on every branch push (GitHub Actions, Node 22, no secrets): `npm ci`, then `npm run lint`, `npm run build`, `npm run lint:marketplace`, `npm run build:marketplace`, `npm run test:ui`. Run the same commands locally before pushing; a red cross on the branch means one of them failed.
+
 ## Current SPA architecture (until replaced)
 
 - `src/components/` pages and forms; `src/contexts/` UserContext (JWT in localStorage, decoded client-side) and ModalContext (auth and enquiry modals; keeps enquiry form data while the user signs in); `src/services/` one fetch module per resource, base URL from `VITE_BACK_END_SERVER_URL`, Bearer token from localStorage.
