@@ -45,7 +45,8 @@ Each app deploys to Vercel as its own project from this repo.
 
 - One install for the whole repo (npm workspaces): `npm install`
 - Dev: `npm run dev:marketplace` (port 3001) · Build: `npm run build:marketplace` · Lint: `npm run lint:marketplace` (zero warnings)
-- The root `npm run lint` covers only the SPA; `apps/` has its own lint config.
+- The root `npm run lint` covers the SPA and `packages/`; `apps/` has its own lint config.
+- Shared tokens (`packages/ui`): test with `npm run test:ui` (Node's built-in test runner, no extra library). Change colours or fonts in both `tokens.js` and `tokens.css`.
 
 ## Current SPA architecture (until replaced)
 
