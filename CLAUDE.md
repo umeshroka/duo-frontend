@@ -41,6 +41,12 @@ Each app deploys to Vercel as its own project from this repo.
 - Dev: `npm run dev` · Build: `npm run build` · Lint: `npm run lint` (zero warnings) · Preview: `npm run preview`
 - No test framework yet.
 
+## Commands (apps/marketplace, Next.js; run from the repo root)
+
+- One install for the whole repo (npm workspaces): `npm install`
+- Dev: `npm run dev:marketplace` (port 3001) · Build: `npm run build:marketplace` · Lint: `npm run lint:marketplace` (zero warnings)
+- The root `npm run lint` covers only the SPA; `apps/` has its own lint config.
+
 ## Current SPA architecture (until replaced)
 
 - `src/components/` pages and forms; `src/contexts/` UserContext (JWT in localStorage, decoded client-side) and ModalContext (auth and enquiry modals; keeps enquiry form data while the user signs in); `src/services/` one fetch module per resource, base URL from `VITE_BACK_END_SERVER_URL`, Bearer token from localStorage.
