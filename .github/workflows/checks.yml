@@ -1,0 +1,54 @@
+# Runs the repo's checks on GitHub's computers every time any branch is pushed,
+# so a broken lint, build or test shows up as a red cross on the branch before
+# Umesh merges it. Needs no secrets: nothing here talks to a real backend.
+name: Checks
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+# Read-only access to the repo is all the checks need.
+permissions:
+  contents: read
+
+# If a branch is pushed again while its checks are still running,
+# stop the old run and check only the newest commit.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages exactly as in package-lock.json
+        run: npm ci
+
+      - name: Current site (SPA) lint, zero warnings
+        run: npm run lint
+
+      - name: Current site (SPA) build
+        run: npm run build
+
+      - name: Marketplace (Next.js) lint, zero warnings
+        run: npm run lint:marketplace
+
+      - name: Marketplace (Next.js) build
+        run: npm run build:marketplace
+
+      - name: Shared design tokens (packages/ui) tests
+        run: npm run test:ui
