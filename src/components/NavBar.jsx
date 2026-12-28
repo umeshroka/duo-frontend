@@ -77,12 +77,6 @@ const NavBar = () => {
             >
               Editorials
             </Link>
-            <Link
-              to="/playground"
-              className="text-sm hover:text-[var(--color-gold)] transition-colors"
-            >
-              AI Playground
-            </Link>
           </div>
 
           {/* Desktop Auth Section */}
@@ -163,13 +157,6 @@ const NavBar = () => {
               onClick={() => setMobileMenuOpen(false)}
             >
               Editorials
-            </Link>
-            <Link
-              to="/playground"
-              className="py-2 text-sm hover:text-[var(--color-gold)] transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              AI Playground
             </Link>
 
             {/* Mobile Auth Section */}
