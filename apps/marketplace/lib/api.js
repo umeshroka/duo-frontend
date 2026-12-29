@@ -6,7 +6,9 @@
 const TIMEOUT_MS = 10_000
 
 // getFromApi('/artworks') returns the API's answer, or throws an error saying
-// what went wrong. The API's address comes from the API_URL setting (see README).
+// what went wrong. When the API itself answered with an error, error.status holds
+// its number, such as 404 for "no such thing". The API's address comes from the
+// API_URL setting (see README).
 export async function getFromApi(path) {
   const address = process.env.API_URL
   if (!address) {
@@ -18,7 +20,9 @@ export async function getFromApi(path) {
     signal: AbortSignal.timeout(TIMEOUT_MS),
   })
   if (!response.ok) {
-    throw new Error(`The API answered ${response.status} for ${path}`)
+    const error = new Error(`The API answered ${response.status} for ${path}`)
+    error.status = response.status
+    throw error
   }
   return response.json()
 }
