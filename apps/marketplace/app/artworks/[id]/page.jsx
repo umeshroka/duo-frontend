@@ -1,26 +1,13 @@
-import { cache } from 'react'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import { getFromApi } from '../../../lib/api'
+import { getOneFromApi } from '../../../lib/api'
 
 // Build this page afresh for every visit, so a change in the database shows at once.
 export const dynamic = 'force-dynamic'
 
 const PAGE_STYLE = 'max-w-screen-xl mx-auto px-6 pt-24 pb-16'
 
-// One work from the API. A work that does not exist (or is not for display)
-// shows "Page Not Found". Any other failure is logged and gives null.
-// cache() remembers the answer during one visit: the link preview and the page
-// both need the work, but the API is asked only once.
-const getArtwork = cache(async (id) => {
-  try {
-    return await getFromApi(`/artworks/${id}`)
-  } catch (error) {
-    if (error.status === 404) notFound()
-    console.error(`Error fetching artwork ${id}:`, error)
-    return null
-  }
-})
+// A work that does not exist, or is not for display, shows "Page Not Found".
+const getArtwork = (id) => getOneFromApi('/artworks', id)
 
 // Next.js calls this to fill in the browser tab's title and the link preview:
 // the title, words and picture shown when someone shares the page's address.

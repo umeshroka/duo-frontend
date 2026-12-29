@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { getFromApi } from '../../lib/api'
+import { originAndYears, shortBio } from '../../lib/artist'
 
 const INTRO =
   'Explore our collection of renowned artists in Chinese calligraphy and painting.'
@@ -11,7 +12,6 @@ export const dynamic = 'force-dynamic'
 
 const PAGE_STYLE = 'max-w-screen-xl mx-auto px-6 pt-24 pb-16'
 const PICTURE_STYLE = 'w-full h-60 md:h-48 flex items-center justify-center'
-const BIO_LENGTH = 150 // letters of the bio shown before it is cut off with "..."
 
 // The artists list, with the current site's words and look. The API decides who
 // is on it: only artists with at least one work on display.
@@ -55,13 +55,6 @@ export default async function ArtistsPage() {
   )
 }
 
-// "Singaporean, 1911 - 1999", leaving out whatever is not known. As on the
-// current site, an artist with no year of death is shown as "1950 - Present".
-function originAndYears({ nationality, birthYear, deathYear }) {
-  const years = birthYear && `${birthYear} - ${deathYear || 'Present'}`
-  return [nationality, years].filter(Boolean).join(', ')
-}
-
 // One artist in the list: a picture of one of their works on the left (on top on
 // phones), and their name, years and short bio beside it, all linking to their page.
 function ArtistCard({ artist }) {
@@ -94,10 +87,7 @@ function ArtistCard({ artist }) {
           </h2>
           {facts && <p className="text-sm text-gray-600 mt-1 mb-3">{facts}</p>}
           {artist.bio && (
-            <p className="text-gray-700 line-clamp-2">
-              {artist.bio.substring(0, BIO_LENGTH)}
-              {artist.bio.length > BIO_LENGTH ? '...' : ''}
-            </p>
+            <p className="text-gray-700 line-clamp-2">{shortBio(artist.bio)}</p>
           )}
         </div>
       </Link>
