@@ -4,7 +4,8 @@ The new Duo marketplace, built with Next.js (a React framework that renders
 pages on the server, so search engines and link previews see real content).
 It will replace the current Vite single-page app at the repo root. So far
 it has the frame around every page (menu bar and footer), a "Page Not Found"
-page, the artworks list and a placeholder home page; the live site is unchanged.
+page, the artworks list, one page per artwork and a placeholder home page; the
+live site is unchanged.
 
 ## Run it
 
