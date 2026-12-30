@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Tabs from '../../../components/Tabs'
 import { getOneFromApi } from '../../../lib/api'
 import { originAndYears, shortBio } from '../../../lib/artist'
+import { dateInSingapore } from '../../../lib/date'
 
 // Build this page afresh for every visit, so a change in the database shows at once.
 export const dynamic = 'force-dynamic'
@@ -9,8 +10,15 @@ export const dynamic = 'force-dynamic'
 const PAGE_STYLE = 'max-w-screen-xl mx-auto px-6 pt-24 pb-16'
 
 // An artist who does not exist shows "Page Not Found". The API sends only the
-// artist's works that are for display.
-const getArtist = (id) => getOneFromApi('/artists', id)
+// artist's works that are for display. /artists/featured is the API's own address
+// for the featured artist, and its answer has no press articles; a list the API
+// leaves out counts as empty.
+async function getArtist(id) {
+  const artist = await getOneFromApi('/artists', id)
+  if (!artist) return null
+  const { artworks, mediaArticles } = artist
+  return { ...artist, artworks: artworks ?? [], mediaArticles: mediaArticles ?? [] }
+}
 
 // The work pictured on the About tab: the featured one, or else the first, among
 // those that have a picture.
@@ -205,11 +213,6 @@ function PressAndMedia({ articles }) {
     </div>
   )
 }
-
-// The page is written on the server, which does not know the visitor's country,
-// so every date is written the Singapore way: 31/12/2026.
-const dateInSingapore = (date) =>
-  new Date(date).toLocaleDateString('en-SG', { timeZone: 'Asia/Singapore' })
 
 // One article: its picture, its title (a link that opens the article in a new
 // browser tab, when its address is known), its date and its text.

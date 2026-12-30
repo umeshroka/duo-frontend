@@ -4,8 +4,9 @@ The new Duo marketplace, built with Next.js (a React framework that renders
 pages on the server, so search engines and link previews see real content).
 It will replace the current Vite single-page app at the repo root. So far
 it has the frame around every page (menu bar and footer), a "Page Not Found"
-page, the artworks and artists lists, one page per artwork and per artist, the
-about page, and a placeholder home page; the live site is unchanged.
+page, the artworks, artists and editorials lists, one page per artwork, artist
+and editorial, the about page, and a placeholder home page; the live site is
+unchanged.
 
 ## Run it
 
@@ -34,6 +35,7 @@ current app (Vite, 5173).
 - `components/`: parts used by more than one page, such as the menu bar.
 - `lib/api.js`: the one place that reads from the Python API.
 - `lib/artist.js`: how an artist's years and short bio are written.
+- `lib/date.js`: how dates are written (31/12/2026, Singapore time).
 - `test/`: the tests; `fakeApi.js` is a pretend API for them.
 - Styling is Tailwind, the same version as the current site, plus the shared
   colours and fonts in `packages/ui`.

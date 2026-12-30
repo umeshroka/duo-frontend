@@ -49,6 +49,7 @@ beforeEach(async () => {
   stopApi = await startFakeApi({
     '/artists/A1': { status: 200, body: FULL },
     '/artists/A2': { status: 200, body: BARE },
+    '/artists/featured': { status: 200, body: { id: 'A4', name: 'Featured Artist' } },
     '/artists/A3': { status: 500, body: { error: 'secret detail' } },
     '/artists/a%2F..%20b': { status: 200, body: { ...BARE, name: 'Odd Id' } },
     '/health': { status: 200, body: { ...BARE, name: 'Not an artist' } },
@@ -92,6 +93,14 @@ describe('one artist’s page', () => {
       'No press or media content available for this artist.',
       'Media content including press articles, videos, interviews, and exhibitions will be displayed here once available.',
     ])
+  })
+
+  test('a list the API leaves out counts as empty, as for /artists/featured', async () => {
+    const words = wordsIn(await pageHtml('featured'))
+    expect(words).toContain('Featured Artist')
+    expect(words).toContain('No artworks available.')
+    expect(words).toContain('No press or media content available for this artist.')
+    expect((await generateMetadata(visit('featured'))).openGraph.images).toEqual([])
   })
 
   test('an artist the API does not have shows "Page Not Found"', async () => {
