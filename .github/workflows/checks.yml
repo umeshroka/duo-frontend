@@ -50,5 +50,8 @@ jobs:
       - name: Marketplace (Next.js) build
         run: npm run build:marketplace
 
+      - name: Marketplace (Next.js) tests
+        run: npm run test:marketplace
+
       - name: Shared design tokens (packages/ui) tests
         run: npm run test:ui

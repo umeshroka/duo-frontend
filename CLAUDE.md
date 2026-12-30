@@ -43,13 +43,13 @@ Each app deploys to Vercel as its own project from this repo.
 ## Commands (apps/marketplace, Next.js; run from the repo root)
 
 - One install for the whole repo (npm workspaces): `npm install`
-- Dev: `npm run dev:marketplace` (port 3001) · Build: `npm run build:marketplace` · Lint: `npm run lint:marketplace` (zero warnings)
+- Dev: `npm run dev:marketplace` (port 3001) · Build: `npm run build:marketplace` · Lint: `npm run lint:marketplace` (zero warnings) · Test: `npm run test:marketplace` (Vitest)
 - The root `npm run lint` covers the SPA and `packages/`; `apps/` has its own lint config.
 - Shared tokens (`packages/ui`): test with `npm run test:ui` (Node's built-in test runner, no extra library). Change colours or fonts in both `tokens.js` and `tokens.css`.
 
 ## Automatic checks (CI)
 
-- `.github/workflows/checks.yml` runs on every branch push (GitHub Actions, Node 22, no secrets): `npm ci`, then `npm run lint`, `npm run build`, `npm run lint:marketplace`, `npm run build:marketplace`, `npm run test:ui`. Run the same commands locally before pushing; a red cross on the branch means one of them failed.
+- `.github/workflows/checks.yml` runs on every branch push (GitHub Actions, Node 22, no secrets): `npm ci`, then `npm run lint`, `npm run build`, `npm run lint:marketplace`, `npm run build:marketplace`, `npm run test:marketplace`, `npm run test:ui`. Run the same commands locally before pushing; a red cross on the branch means one of them failed.
 
 ## Current SPA architecture (until replaced)
 
