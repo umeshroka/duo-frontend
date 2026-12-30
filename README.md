@@ -2,16 +2,15 @@
 
 ## Description
 
-Duo is a platform for exploring and learning about traditional Chinese calligraphy and paintings. You can browse artworks, artists, masterclasses, and professional services along with enquiry functionality and AI-powered artwork generation in traditional Chinese styles.
+Duo is a platform for exploring and learning about traditional Chinese calligraphy and paintings. You can browse artworks, artists, masterclasses, and professional services along with enquiry functionality.
 
 ## MVP Features
 
 - User Authentication: Simple JWT-based authentication
 - Artist Showcase: Browse artist profiles and their works
 - Artwork Gallery: Browse artworks
-- Educational Content: View masterclasses, editorial content, AI playground
+- Educational Content: View masterclasses and editorial content
 - Professional Services: View available art services
-- AI Art Generation: Create custom AI-generated artworks in traditional Chinese styles
 - Enquiry System: Submit enquiries about artworks, services or masterclasses
 
 ## Project Planning 
@@ -32,7 +31,6 @@ Duo is a platform for exploring and learning about traditional Chinese calligrap
 - **TailwindCSS**: CSS framework
 - **Node.js & Express**: Backend & API framework
 - **PostgreSQL & Supabase & Prsima ORM**: Database
-- **Hugging Face API**: AI art generation
 - **Cloudinary**: Media storage for artwork images and CDN
 
 ## Stretch Goals
@@ -47,14 +45,12 @@ Duo is a platform for exploring and learning about traditional Chinese calligrap
 
 ### Favourite Code
 
-- AI playground: Code to create a full structured prompt and generate ai artwork
 - Modal Context: To manage states for overlays for sign in/up and enquiries
 - Tailwind CSS responsive design 
 
 ### Can do better
 
 - Render the text in the articles, artists, masterclasses, services better
-- Playground: do only 1 calligraphy + art, add better prompts with educational content, tell user to save the art
 - Add more editorial articles
 
 

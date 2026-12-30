@@ -13,7 +13,6 @@ import MasterclassList from "./components/MasterclassList";
 import ServicesList from "./components/ServiceList";
 import EditorialList from "./components/EditorialList";
 import EditorialDetail from "./components/EditorialDetail";
-import Playground from "./components/Playground";
 import UserProfile from "./components/UserProfile";
 import Footer from "./components/Footer";
 import AboutUs from "./components/AboutUs";
@@ -52,7 +51,6 @@ const App = () => {
           <Route path="/services" element={<ServicesList />} />
           <Route path="/editorials" element={<EditorialList />} />
           <Route path="/editorials/:id" element={<EditorialDetail />} />
-          <Route path="/playground" element={<Playground />} />
           <Route path="/profile" element={<UserProfile />} />
           <Route path="/about" element={<AboutUs />} />
           <Route path="*" element={<div>Page Not Found</div>} />
