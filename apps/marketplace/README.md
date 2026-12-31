@@ -5,8 +5,8 @@ pages on the server, so search engines and link previews see real content).
 It will replace the current Vite single-page app at the repo root. So far
 it has the frame around every page (menu bar and footer), a "Page Not Found"
 page, the artworks, artists and editorials lists, one page per artwork, artist
-and editorial, the about page, and a placeholder home page; the live site is
-unchanged.
+and editorial, the masterclasses, services and about pages, and a placeholder
+home page; the live site is unchanged.
 
 ## Run it
 
