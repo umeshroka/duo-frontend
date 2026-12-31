@@ -3,6 +3,7 @@ import '@duo/ui/tokens.css'
 import { googleFontsHref } from '@duo/ui'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
+import WindowProvider from '../components/WindowProvider'
 
 export const metadata = {
   title: 'Duo',
@@ -11,7 +12,8 @@ export const metadata = {
 
 // The frame around every page: menu bar on top, the page itself, then the footer.
 // The menu bar floats over the page, so each page starts with "pt-24" (space on
-// top) to stay clear of it, as on the current site.
+// top) to stay clear of it, as on the current site. WindowProvider lets any part
+// open the sign-in window over the page.
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
@@ -21,9 +23,11 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href={googleFontsHref} />
       </head>
       <body>
-        <NavBar />
-        <main>{children}</main>
-        <Footer />
+        <WindowProvider>
+          <NavBar />
+          <main>{children}</main>
+          <Footer />
+        </WindowProvider>
       </body>
     </html>
   )

@@ -6,6 +6,7 @@ import RootLayout from '../app/layout'
 import NotFound from '../app/not-found'
 import Footer from '../components/Footer'
 import NavBar from '../components/NavBar'
+import WindowProvider from '../components/WindowProvider'
 
 afterEach(cleanup)
 
@@ -25,12 +26,12 @@ const linksIn = (element) =>
 
 describe('menu bar', () => {
   test('shows the logo link, then today’s pages, and nothing else', () => {
-    render(<NavBar />)
+    render(<NavBar />, { wrapper: WindowProvider })
     expect(linksIn(screen.getByRole('navigation'))).toEqual([['DUO', '/'], ...MENU])
   })
 
   test('the phone menu opens and closes with its button', () => {
-    render(<NavBar />)
+    render(<NavBar />, { wrapper: WindowProvider })
     const button = screen.getByRole('button', { name: 'Toggle menu' })
     expect(screen.queryByTestId('phone-menu')).toBeNull()
 
@@ -43,7 +44,7 @@ describe('menu bar', () => {
   })
 
   test('the phone menu closes when a link in it is tapped', () => {
-    render(<NavBar />)
+    render(<NavBar />, { wrapper: WindowProvider })
     fireEvent.click(screen.getByRole('button', { name: 'Toggle menu' }))
     const link = within(screen.getByTestId('phone-menu')).getByText('Artworks')
     link.addEventListener('click', (event) => event.preventDefault())

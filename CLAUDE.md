@@ -44,7 +44,7 @@ Each app deploys to Vercel as its own project from this repo.
 
 - One install for the whole repo (npm workspaces): `npm install`
 - Dev: `npm run dev:marketplace` (port 3001) · Build: `npm run build:marketplace` · Lint: `npm run lint:marketplace` (zero warnings) · Test: `npm run test:marketplace` (Vitest)
-- Pages read the Python API through `lib/api.js`; its address is the `API_URL` setting (copy `apps/marketplace/.env.example` to `.env.local`). Tests use the fake API in `test/fakeApi.js`.
+- Pages read the Python API through `lib/api.js`; its address is the `API_URL` setting (copy `apps/marketplace/.env.example` to `.env.local`). Forms in the visitor's browser send through `lib/browserApi.js`, whose address is `NEXT_PUBLIC_API_URL` (copied in at build time). Tests use the fake API in `test/fakeApi.js`.
 - The root `npm run lint` covers the SPA and `packages/`; `apps/` has its own lint config.
 - Shared tokens (`packages/ui`): test with `npm run test:ui` (Node's built-in test runner, no extra library). Change colours or fonts in both `tokens.js` and `tokens.css`.
 
