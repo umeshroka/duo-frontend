@@ -42,10 +42,7 @@ const AboutUs = () => {
           </h2>
           <p className="text-gray-700 mb-4">
             At Duo, we're developing innovative AI technologies that can
-            analyze, understand, and even create traditional Chinese artworks.
-            Our AI art generation tools are designed to respect and preserve the
-            authenticity of traditional styles while making these art forms more
-            accessible.
+            analyze and understand traditional Chinese artworks.
           </p>
           <p className="text-gray-700 mb-4">
             We're building a comprehensive educational platform with
@@ -93,7 +90,7 @@ const AboutUs = () => {
             Are you a machine learning engineer, software developer, or AI
             researcher interested in the intersection of art and technology?
             We're actively looking for talented individuals to help us develop
-            our AI models for art analysis and generation.
+            our AI models for art analysis.
           </p>
           <p className="text-gray-700 mb-4">
             Our technical team is working on cutting-edge models that understand
