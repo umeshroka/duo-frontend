@@ -3,6 +3,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ArtworkPage, { generateMetadata } from '../app/artworks/[id]/page'
+import WindowProvider from '../components/WindowProvider'
 import { startFakeApi } from './fakeApi'
 
 // Made-up works: one with every field filled in, one with only a title.
@@ -26,7 +27,8 @@ const BARE = { id: 'T2', title: 'Test Work Two', heightCm: 50, additionalTags: [
 
 // Next.js hands a page its address parts as a promise.
 const visit = (id) => ({ params: Promise.resolve({ id }) })
-const pageHtml = async (id) => renderToStaticMarkup(await ArtworkPage(visit(id)))
+const pageHtml = async (id) =>
+  renderToStaticMarkup(<WindowProvider>{await ArtworkPage(visit(id))}</WindowProvider>)
 
 let stopApi
 beforeEach(async () => {
@@ -49,7 +51,7 @@ describe('one artwork’s page', () => {
       'Test Work One',
       'Test Artist',
       ...['Year', '1990', 'Medium', 'Test medium', 'Category', 'Test category'],
-      ...['Mounting', 'Test mounting', 'Dimensions', '137.5 × 34 cm'],
+      ...['Mounting', 'Test mounting', 'Dimensions', '137.5 × 34 cm', 'Enquire'],
       ...['About this Artwork', 'A short text.', 'A longer text.', 'tag-one', 'tag-two'],
     ]
     // The words between the tags, in the order they appear on the page.
@@ -63,7 +65,7 @@ describe('one artwork’s page', () => {
   test('leaves out whatever is unknown', async () => {
     const html = await pageHtml('T2')
     const shown = html.split(/<[^>]*>/).filter(Boolean)
-    expect(shown).toEqual(['Test Work Two', 'Year', 'n.d.', '← Back to Artworks'])
+    expect(shown).toEqual(['Test Work Two', 'Year', 'n.d.', 'Enquire', '← Back to Artworks'])
     expect(html).not.toContain('<img')
   })
 

@@ -1,64 +1,71 @@
 // The windows that open on top of a page. Any part of the site can open one:
-//   const { openSignIn, openSignUp } = useWindows()
+//   const { openSignIn, openSignUp, openEnquiry } = useWindows()
 // "use client": this runs in the visitor's browser, because windows open on a click.
 'use client'
 
 import { createContext, useContext, useState } from 'react'
+import EnquiryWindow from './EnquiryWindow'
 import SignInForm from './SignInForm'
 import SignUpForm from './SignUpForm'
+import Window from './Window'
 
 const WindowContext = createContext(null)
 export const useWindows = () => useContext(WindowContext)
 
 // Goes around the whole site (see app/layout.jsx). children = the site itself.
 export default function WindowProvider({ children }) {
-  const [openWindow, setOpenWindow] = useState(null) // null = no window is open
+  // null = no window is open. The enquiry window also needs to know what it is
+  // about, and the words to start with: { name: 'enquiry', about, words }.
+  const [openWindow, setOpenWindow] = useState(null)
+  // An enquiry that waits for its visitor to sign in: { about, words }, or null.
+  const [waiting, setWaiting] = useState(null)
+
   const close = () => setOpenWindow(null)
-  const openSignIn = () => setOpenWindow('sign-in')
-  const openSignUp = () => setOpenWindow('sign-up')
+  const openSignIn = () => setOpenWindow({ name: 'sign-in' })
+  const openSignUp = () => setOpenWindow({ name: 'sign-up' })
+
+  // about = what the visitor asks about (see EnquireButton.jsx). If an enquiry about
+  // the same thing is still waiting, its words come back.
+  function openEnquiry(about) {
+    const same = waiting?.about.kind === about.kind && waiting.about.id === about.id
+    if (same) setWaiting(null)
+    setOpenWindow({ name: 'enquiry', about, words: same ? waiting.words : undefined })
+  }
+
+  // Someone who is not signed in pressed "Send Enquiry": keep their words and ask them
+  // to sign in first.
+  function signInToSend(words) {
+    setWaiting({ about: openWindow.about, words })
+    openSignIn()
+  }
+
+  // After signing in or up, a waiting enquiry opens again, ready to send.
+  function signedIn() {
+    setOpenWindow(waiting && { name: 'enquiry', ...waiting })
+    setWaiting(null)
+  }
 
   return (
-    <WindowContext.Provider value={{ openSignIn, openSignUp }}>
+    <WindowContext.Provider value={{ openSignIn, openSignUp, openEnquiry }}>
       {children}
-      {openWindow === 'sign-in' && (
+      {openWindow?.name === 'sign-in' && (
         <Window title="Sign In" onClose={close}>
-          <SignInForm onDone={close} onSwitch={openSignUp} />
+          <SignInForm onDone={signedIn} onSwitch={openSignUp} />
         </Window>
       )}
-      {openWindow === 'sign-up' && (
+      {openWindow?.name === 'sign-up' && (
         <Window title="Create Account" onClose={close}>
-          <SignUpForm onDone={close} onSwitch={openSignIn} />
+          <SignUpForm onDone={signedIn} onSwitch={openSignIn} />
         </Window>
+      )}
+      {openWindow?.name === 'enquiry' && (
+        <EnquiryWindow
+          about={openWindow.about}
+          words={openWindow.words}
+          onClose={close}
+          onNotSignedIn={signInToSend}
+        />
       )}
     </WindowContext.Provider>
-  )
-}
-
-// A white box in the middle of a darkened page, with a title and a × to close it.
-function Window({ title, onClose, children }) {
-  return (
-    <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        className="w-[90%] max-w-[500px] max-h-[90vh] overflow-y-auto bg-white p-5"
-      >
-        <div className="p-6 max-w-md w-full bg-white">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-bold text-black">{title}</h2>
-            <button
-              type="button"
-              onClick={onClose}
-              className="text-black hover:text-[var(--color-green)] transition-colors"
-              aria-label="Close"
-            >
-              ×
-            </button>
-          </div>
-          {children}
-        </div>
-      </div>
-    </div>
   )
 }

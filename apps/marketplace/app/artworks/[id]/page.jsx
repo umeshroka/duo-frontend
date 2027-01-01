@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import EnquireButton from '../../../components/EnquireButton'
 import { getOneFromApi } from '../../../lib/api'
 
 // Build this page afresh for every visit, so a change in the database shows at once.
@@ -22,8 +23,7 @@ export async function generateMetadata({ params }) {
   return { title, description, openGraph: { title, description, images } }
 }
 
-// One artwork's page, with the current site's words and look. The Enquire
-// button comes with the enquiry forms (P1-3).
+// One artwork's page, with the current site's words and look.
 export default async function ArtworkPage({ params }) {
   const { id } = await params
   const artwork = await getArtwork(id)
@@ -66,12 +66,27 @@ export default async function ArtworkPage({ params }) {
               </Link>
             )}
 
-            <div className="grid grid-cols-2 gap-x-8 gap-y-4 mb-16">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-4 mb-8">
               <Fact label="Year" value={artwork.year || 'n.d.'} />
               <Fact label="Medium" value={artwork.medium} />
               <Fact label="Category" value={artwork.category} />
               <Fact label="Mounting" value={artwork.mounting} />
               <Fact label="Dimensions" value={size} />
+            </div>
+
+            <div className="mb-8 border-t border-b border-gray-200 py-6">
+              <EnquireButton
+                about={{
+                  kind: 'artwork',
+                  id: artwork.id,
+                  title: artwork.title,
+                  line: artwork.artist?.name,
+                  imageUrl: artwork.imageUrl,
+                }}
+                className="px-8 py-3 bg-[var(--color-black)]"
+              >
+                Enquire
+              </EnquireButton>
             </div>
 
             <About artwork={artwork} />

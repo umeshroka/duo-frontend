@@ -6,8 +6,9 @@ It will replace the current Vite single-page app at the repo root. It has all
 of today's read-only pages: home, the artworks, artists and editorials lists,
 one page per artwork, artist and editorial, masterclasses, services, about and
 "Page Not Found", inside a shared menu bar and footer. Visitors can sign up
-and sign in, and see, change and delete their account on the profile page; the
-enquiry forms come next (P1-3). The live site is unchanged.
+and sign in, and see, change and delete their account on the profile page,
+and send an enquiry about an artwork; the masterclass and service enquiries come
+next (P1-3). The live site is unchanged.
 
 ## Run it
 
@@ -39,6 +40,8 @@ current app (Vite, 5173).
 - `app/`: one folder per page address; `layout.jsx` is the frame around them all.
 - `components/`: parts used by more than one page, such as the menu bar.
 - `components/WindowProvider.jsx`: the windows that open over a page, such as Sign In.
+- `components/EnquireButton.jsx`, `components/EnquiryWindow.jsx`: the button that opens
+  an enquiry, and its form. Sending needs a signed-in visitor.
 - `components/AccountForm.jsx`: what the sign-in and sign-up forms share.
 - `components/Profile.jsx`, `components/DeleteAccount.jsx`: the profile page's parts.
 - `lib/api.js`: the one place that reads from the Python API.
