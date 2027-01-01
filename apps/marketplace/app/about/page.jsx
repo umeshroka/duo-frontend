@@ -8,7 +8,7 @@ export const metadata = {
 
 // The about page, with the current site's words and look. The text is fixed, so
 // this page asks the API for nothing. &apos; and &quot; are how ' and " are
-// written inside page text.
+// written inside page text, and {' '} is a space that a line break would swallow.
 export default function AboutPage() {
   return (
     <div className="max-w-screen-xl mx-auto px-6 pt-24 pb-16">
@@ -62,7 +62,7 @@ export default function AboutPage() {
           </p>
           <p className="text-gray-700 mb-4">
             If you represent an art institution or gallery interested in collaboration,
-            please
+            please{' '}
             <ContactLink>contact us</ContactLink> to discuss potential partnerships.
           </p>
         </Section>
@@ -77,7 +77,7 @@ export default function AboutPage() {
           <p className="text-gray-700 mb-4">
             Our technical team is working on cutting-edge models that understand the
             unique characteristics of traditional Chinese calligraphy and painting. If
-            you&apos;re passionate about this field,
+            you&apos;re passionate about this field,{' '}
             <ContactLink>we&apos;d love to hear from you</ContactLink>.
           </p>
         </Section>
@@ -138,7 +138,7 @@ function Section({ id, title, children }) {
 // A gold link that jumps down to "Contact Us" on this same page.
 function ContactLink({ children }) {
   return (
-    <a href="#contact" className="text-[var(--color-gold)] hover:underline ml-1">
+    <a href="#contact" className="text-[var(--color-gold)] hover:underline">
       {children}
     </a>
   )

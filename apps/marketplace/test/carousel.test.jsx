@@ -1,6 +1,7 @@
 // Checks the home page's slides by clicking and waiting on a pretend browser page.
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import Carousel from '../components/Carousel'
 
 // A pretend clock, so the tests need not really wait 10 seconds.
@@ -49,4 +50,18 @@ test('a single slide has no arrows and stays put', () => {
   expect(screen.queryAllByRole('button')).toEqual([])
   wait(30)
   expect(shown()).toEqual(['One'])
+})
+
+test('with JavaScript off, every slide can be used and the arrows and lines are hidden', () => {
+  // The page exactly as the server sends it, before any JavaScript has run.
+  const page = document.createElement('div')
+  page.innerHTML = renderToStaticMarkup(<Carousel slides={['One', 'Two']} />)
+  expect(page.querySelectorAll('.slide')).toHaveLength(2)
+  expect(page.querySelectorAll('.slide[inert]')).toHaveLength(0)
+  // These styles are used only when JavaScript is off.
+  expect(page.querySelector('noscript').innerHTML).toContain(
+    '.slide-controls { display: none }',
+  )
+  expect(page.querySelectorAll('.slide-controls button')).toHaveLength(4)
+  expect(page.querySelectorAll('button')).toHaveLength(4)
 })

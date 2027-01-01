@@ -30,6 +30,11 @@ test('does not say Duo makes art with AI', () => {
   expect(words).toContain('help us develop our AI models for art analysis.')
 })
 
+test('has a space before each contact link', () => {
+  expect(words).toContain('please contact us to discuss potential partnerships.')
+  expect(words).toContain("this field, we'd love to hear from you.")
+})
+
 test('both contact links jump to the contact details on the same page', () => {
   const links = [...page.querySelectorAll('a')].map((a) => [
     a.textContent,
