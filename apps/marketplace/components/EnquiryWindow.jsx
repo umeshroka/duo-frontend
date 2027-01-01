@@ -9,6 +9,7 @@ import Window from './Window'
 //   path, idName   where the API takes the enquiry, and its name for the thing's id
 //   subject        the subject filled in to start with
 //   thanks         the last line once it is sent
+//   types          the choices in the "Masterclass Type" box; only masterclasses have one
 const KINDS = {
   artwork: {
     path: '/artwork-enquiries',
@@ -19,11 +20,31 @@ const KINDS = {
     subject: (title) => `Enquiry about "${title}"`,
     thanks: (title) => `We'll get back to you shortly regarding "${title}".`,
   },
+  masterclass: {
+    path: '/masterclass-enquiries',
+    idName: 'masterclassId',
+    heading: 'Enquire About This Masterclass',
+    placeholder:
+      'Please provide details about your interest in this masterclass, any questions you have, or specific requirements.',
+    subject: (title) => `Enquiry about "${title}" masterclass`,
+    thanks: (title) => `We'll get back to you shortly regarding the "${title}" masterclass.`,
+    types: ['Individual', 'Group', 'Corporate'], // the only ones the API takes
+  },
+  service: {
+    path: '/service-enquiries',
+    idName: 'serviceId',
+    heading: 'Enquire About This Service',
+    placeholder:
+      'Please provide details about your requirements, any questions you have, or specific needs for this service.',
+    subject: (title) => `Enquiry about "${title}" service`,
+    thanks: (title) => `We'll get back to you shortly regarding the "${title}" service.`,
+  },
 }
 
 // The enquiry form, and the thank-you message after it is sent.
 //   about           what the visitor asks about (see EnquireButton.jsx)
-//   words           what they typed before signing in: { subject, message }, if anything
+//   words           what they typed before signing in, by box name, if anything:
+//                   { subject, message }, and selectedType for a masterclass
 //   onNotSignedIn   called with their words when they must sign in before sending
 export default function EnquiryWindow({ about, words, onClose, onNotSignedIn }) {
   const kind = KINDS[about.kind]
@@ -79,6 +100,21 @@ export default function EnquiryWindow({ about, words, onClose, onNotSignedIn }) 
             required
           />
         </div>
+        {kind.types && (
+          <div className="mb-4">
+            <Field
+              as="select"
+              label="Masterclass Type"
+              name="selectedType"
+              defaultValue={words?.selectedType ?? kind.types[0]}
+              required
+            >
+              {kind.types.map((type) => (
+                <option key={type}>{type}</option>
+              ))}
+            </Field>
+          </div>
+        )}
         <div className="mb-6">
           <Field
             as="textarea"

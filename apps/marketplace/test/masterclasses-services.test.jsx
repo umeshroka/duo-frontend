@@ -6,6 +6,7 @@ import MasterclassesPage, {
   metadata as masterclassesMetadata,
 } from '../app/masterclasses/page'
 import ServicesPage, { metadata as servicesMetadata } from '../app/services/page'
+import WindowProvider from '../components/WindowProvider'
 import { startFakeApi } from './fakeApi'
 
 let stopApi = null
@@ -14,7 +15,8 @@ const fakeApi = async (answers) => {
 }
 // The words between the tags, in the order they appear on the page.
 const wordsIn = (html) => html.split(/<[^>]*>/).filter(Boolean)
-const htmlOf = async (Page) => renderToStaticMarkup(await Page())
+const htmlOf = async (Page) =>
+  renderToStaticMarkup(<WindowProvider>{await Page()}</WindowProvider>)
 
 // Pages log the real reason for a failure; keep that out of the test output.
 beforeEach(() => {
@@ -52,8 +54,9 @@ describe('masterclasses page', () => {
     expect(wordsIn(html)).toEqual([
       'Masterclasses',
       'Learn from experts through our specialized masterclasses in traditional Chinese calligraphy and painting.',
-      ...['First Test', 'All about the first.'],
+      ...['First Test', 'All about the first.', 'Enquire About This Masterclass'],
       ...['No image available', 'Second Test', 'All about the second.'],
+      'Enquire About This Masterclass',
     ])
     expect(html.match(/<img/g)).toHaveLength(1)
     expect(html).toContain('src="https://example.com/x1.jpg" alt="First Test"')
@@ -68,7 +71,9 @@ describe('services page', () => {
       'Professional Services',
       'Explore our range of professional services in Chinese calligraphy and art.',
       ...['First Test', 'Type: Consultation', 'All about the first.'],
+      'Enquire About This Service',
       ...['Second Test', 'Type: Commission', 'All about the second.'],
+      'Enquire About This Service',
     ])
     expect(html.match(/<img/g)).toHaveLength(1)
     expect(html).toContain('src="https://example.com/x1.jpg" alt="First Test"')

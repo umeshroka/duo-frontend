@@ -1,3 +1,4 @@
+import EnquireButton from '../../components/EnquireButton'
 import { getFromApi } from '../../lib/api'
 
 const INTRO =
@@ -11,7 +12,7 @@ export const dynamic = 'force-dynamic'
 const PAGE_STYLE = 'max-w-screen-xl mx-auto px-6 pt-24 pb-16'
 
 // The services page, with the current site's words and look. The API sends the
-// oldest first. The "Enquire" buttons come with the enquiry forms (P1-3).
+// oldest first.
 export default async function ServicesPage() {
   let services
   try {
@@ -52,8 +53,9 @@ export default async function ServicesPage() {
   )
 }
 
-// One service: on wide screens the picture is on the left, the words on the right.
-// Without a picture, the words move to the left half, as on the current site.
+// One service: on wide screens the picture is on the left, the words on the right, with
+// the "Enquire" button at the bottom. Without a picture, the words move to the left half,
+// as on the current site.
 function ServiceCard({ service }) {
   return (
     <div className="grid md:grid-cols-2 gap-8">
@@ -64,10 +66,24 @@ function ServiceCard({ service }) {
           className="w-full h-auto object-cover"
         />
       )}
-      <div>
+      <div className="flex flex-col">
         <h2 className="text-2xl font-bold mb-2">{service.title}</h2>
         <p className="text-sm text-gray-600 mb-4">Type: {service.type}</p>
-        <p className="text-gray-800">{service.description}</p>
+        <p className="text-gray-800 mb-6 flex-grow">{service.description}</p>
+        <div>
+          <EnquireButton
+            about={{
+              kind: 'service',
+              id: service.id,
+              title: service.title,
+              line: `Service Type: ${service.type}`,
+              imageUrl: service.imageUrl,
+            }}
+            className="px-6 py-2 bg-black"
+          >
+            Enquire About This Service
+          </EnquireButton>
+        </div>
       </div>
     </div>
   )

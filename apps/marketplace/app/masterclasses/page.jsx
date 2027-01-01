@@ -1,3 +1,4 @@
+import EnquireButton from '../../components/EnquireButton'
 import { getFromApi } from '../../lib/api'
 
 const INTRO =
@@ -11,7 +12,7 @@ export const dynamic = 'force-dynamic'
 const PAGE_STYLE = 'max-w-screen-xl mx-auto px-6 pt-24 pb-16'
 
 // The masterclasses page, with the current site's words and look. The API sends
-// the newest first. The "Enquire" buttons come with the enquiry forms (P1-3).
+// the newest first.
 export default async function MasterclassesPage() {
   let masterclasses
   try {
@@ -53,7 +54,7 @@ export default async function MasterclassesPage() {
 }
 
 // One masterclass: on wide screens the picture is on the left, the words on the
-// right. Without a picture, a grey box says so.
+// right, with the "Enquire" button at the bottom. Without a picture, a grey box says so.
 function MasterclassCard({ masterclass }) {
   return (
     <div className="bg-gray-50 overflow-hidden grid md:grid-cols-2">
@@ -68,9 +69,22 @@ function MasterclassCard({ masterclass }) {
           <span className="text-gray-400">No image available</span>
         </div>
       )}
-      <div className="p-8">
+      <div className="p-8 flex flex-col">
         <h2 className="text-2xl font-bold mb-4">{masterclass.title}</h2>
-        <p className="text-gray-800">{masterclass.description}</p>
+        <p className="text-gray-800 mb-6 flex-grow">{masterclass.description}</p>
+        <div>
+          <EnquireButton
+            about={{
+              kind: 'masterclass',
+              id: masterclass.id,
+              title: masterclass.title,
+              imageUrl: masterclass.imageUrl,
+            }}
+            className="px-6 py-2 bg-black"
+          >
+            Enquire About This Masterclass
+          </EnquireButton>
+        </div>
       </div>
     </div>
   )

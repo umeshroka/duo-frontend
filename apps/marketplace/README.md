@@ -7,8 +7,8 @@ of today's read-only pages: home, the artworks, artists and editorials lists,
 one page per artwork, artist and editorial, masterclasses, services, about and
 "Page Not Found", inside a shared menu bar and footer. Visitors can sign up
 and sign in, and see, change and delete their account on the profile page,
-and send an enquiry about an artwork; the masterclass and service enquiries come
-next (P1-3). The live site is unchanged.
+and send an enquiry about an artwork, a masterclass or a service. The live site is
+unchanged.
 
 ## Run it
 

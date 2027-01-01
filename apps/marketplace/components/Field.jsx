@@ -1,5 +1,6 @@
 // A label with its box. Everything but the label goes straight to the <input>, or to
-// a <textarea> (a box for several lines) when as="textarea".
+// a <textarea> (a box for several lines) when as="textarea", or to a <select> (a list
+// to choose from, with its <option>s inside) when as="select".
 export default function Field({ label, as: Box = 'input', ...input }) {
   return (
     <>
