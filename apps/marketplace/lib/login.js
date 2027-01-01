@@ -29,6 +29,16 @@ export function signOut() {
   tellEveryone()
 }
 
+// The token keeps the details from when the visitor signed in. After they change their
+// profile, this shows the new ones, such as the name in the menu, until the page is
+// loaded again (as on the current site). The token is kept beside them, so they are
+// never shown for another login.
+let newDetails = null // or { token, details }
+export function showNewDetails(details) {
+  newDetails = { token: getToken(), details }
+  tellEveryone()
+}
+
 // The saved token, or null when there is none, it is broken or it has run out.
 export function getToken() {
   try {
@@ -45,7 +55,12 @@ export function useUser() {
   // The last part is the answer on the server, which cannot see the browser's
   // store: there, nobody is signed in.
   const token = useSyncExternalStore(listen, getToken, () => null)
-  return useMemo(() => (token ? read(token).payload : null), [token])
+  const newer = useSyncExternalStore(listen, () => newDetails, () => null)
+  return useMemo(() => {
+    if (!token) return null
+    const user = read(token).payload
+    return newer?.token === token ? { ...user, ...newer.details } : user
+  }, [token, newer])
 }
 
 function listen(listener) {

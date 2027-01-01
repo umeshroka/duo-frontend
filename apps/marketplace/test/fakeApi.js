@@ -12,7 +12,11 @@ export async function startFakeApi(answers) {
     for await (const piece of request) sent += piece
     let answer = answers[request.url] ?? { status: 404, body: { error: 'Not found' } }
     if (typeof answer === 'function') {
-      answer = answer({ method: request.method, body: JSON.parse(sent) })
+      answer = answer({
+        method: request.method,
+        authorization: request.headers.authorization,
+        body: sent ? JSON.parse(sent) : undefined,
+      })
     }
     const { status, body } = answer
     response.writeHead(status, { 'Content-Type': 'application/json' })
