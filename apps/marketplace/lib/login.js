@@ -11,9 +11,17 @@ const KEY = 'token'
 const listeners = new Set()
 const tellEveryone = () => listeners.forEach((listener) => listener())
 
+// Returns true once the token is saved, or false when the browser refuses to keep it
+// (some do when the visitor blocks site data).
 export function saveToken(token) {
-  localStorage.setItem(KEY, token)
+  try {
+    localStorage.setItem(KEY, token)
+  } catch (error) {
+    console.error('Error saving the login:', error)
+    return false
+  }
   tellEveryone()
+  return true
 }
 
 export function signOut() {

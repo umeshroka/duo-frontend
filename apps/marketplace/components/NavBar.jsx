@@ -86,13 +86,15 @@ export default function NavBar() {
 
 const BUTTON_STYLE =
   'text-sm px-3 py-2 border border-black rounded hover:text-white transition-colors'
+const SIGN_UP_STYLE =
+  'text-sm px-3 py-2 bg-black text-white rounded hover:bg-[var(--color-green)] transition-colors'
 
-// The visitor's name and Sign Out, or Sign In when nobody is signed in. Used in both
-// menus; onChoose is called on every click, so the phone menu can close itself.
-// The Sign Up button comes with its form (P1-3 chunk 2).
+// The visitor's name and Sign Out, or Sign In and Sign Up when nobody is signed in.
+// Used in both menus; onChoose is called on every click, so the phone menu can close
+// itself.
 function Account({ inPhoneMenu = false, onChoose = () => {} }) {
   const user = useUser()
-  const { openSignIn } = useWindows()
+  const { openSignIn, openSignUp } = useWindows()
   const width = inPhoneMenu ? 'w-32' : ''
   // Runs one thing, then tells the menu that something was chosen.
   const choose = (action) => () => {
@@ -102,15 +104,24 @@ function Account({ inPhoneMenu = false, onChoose = () => {} }) {
 
   if (!user) {
     return (
-      <button
-        type="button"
-        onClick={choose(openSignIn)}
-        className={`${BUTTON_STYLE} ${width} hover:bg-[var(--color-green)] ${
-          inPhoneMenu ? '' : 'hover:border-[var(--color-green)]'
-        }`}
-      >
-        Sign In
-      </button>
+      <div className={`flex ${inPhoneMenu ? 'flex-col space-y-3' : 'items-center space-x-3'}`}>
+        <button
+          type="button"
+          onClick={choose(openSignIn)}
+          className={`${BUTTON_STYLE} ${width} hover:bg-[var(--color-green)] ${
+            inPhoneMenu ? '' : 'hover:border-[var(--color-green)]'
+          }`}
+        >
+          Sign In
+        </button>
+        <button
+          type="button"
+          onClick={choose(openSignUp)}
+          className={`${SIGN_UP_STYLE} ${width}`}
+        >
+          Sign Up
+        </button>
+      </div>
     )
   }
   return (

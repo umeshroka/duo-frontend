@@ -4,6 +4,7 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import HomePage, { metadata } from '../app/page'
+import WindowProvider from '../components/WindowProvider'
 import { startFakeApi } from './fakeApi'
 
 const ok = (body) => ({ status: 200, body })
@@ -34,7 +35,7 @@ let stopApi = null
 // The page exactly as the server sends it, when the API gives these answers.
 async function homePage(answers) {
   stopApi = await startFakeApi({ ...EVERYTHING, ...answers })
-  return renderToStaticMarkup(await HomePage())
+  return renderToStaticMarkup(<WindowProvider>{await HomePage()}</WindowProvider>)
 }
 const linksIn = (html) => [...html.matchAll(/<a [^>]*href="([^"]*)"/g)].map((m) => m[1])
 const picturesIn = (html) => [...html.matchAll(/<img [^>]*src="([^"]*)"/g)].map((m) => m[1])
@@ -72,8 +73,8 @@ test('has both slides, then four featured artworks and the four newest editorial
   expect(picturesIn(html)).toEqual([picture('a1'), picture('w2'), picture('e1')])
 })
 
-test('has no Sign Up button until there is a sign-up form (P1-3)', async () => {
-  expect(await homePage()).not.toContain('Sign Up')
+test('has a Sign Up button on the first slide', async () => {
+  expect(await homePage()).toContain('Sign Up</button>')
 })
 
 test('leaves out the artist slide when no artist is featured', async () => {

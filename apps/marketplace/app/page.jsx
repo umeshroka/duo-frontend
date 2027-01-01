@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Carousel from '../components/Carousel'
+import SignUpButton from '../components/SignUpButton'
 import { getFromApi } from '../lib/api'
 import { dateInSingapore } from '../lib/date'
 
@@ -80,7 +81,7 @@ async function getFeaturedArtist() {
   }
 }
 
-// Slide 1. Its "Sign Up" button comes with the sign-up form (P1-3).
+// Slide 1: Duo, with a "Sign Up" button.
 function IntroSlide() {
   return (
     <div className="flex flex-col md:flex-row h-full">
@@ -91,6 +92,7 @@ function IntroSlide() {
           Duo: Art × Tech
         </h1>
         <p className="text-lg sm:text-xl mb-6 md:mb-8">{INTRO}</p>
+        <SignUpButton />
       </SlideWords>
     </div>
   )

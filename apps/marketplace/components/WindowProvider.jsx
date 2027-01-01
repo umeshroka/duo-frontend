@@ -1,10 +1,11 @@
 // The windows that open on top of a page. Any part of the site can open one:
-//   const { openSignIn } = useWindows()
+//   const { openSignIn, openSignUp } = useWindows()
 // "use client": this runs in the visitor's browser, because windows open on a click.
 'use client'
 
 import { createContext, useContext, useState } from 'react'
 import SignInForm from './SignInForm'
+import SignUpForm from './SignUpForm'
 
 const WindowContext = createContext(null)
 export const useWindows = () => useContext(WindowContext)
@@ -13,13 +14,20 @@ export const useWindows = () => useContext(WindowContext)
 export default function WindowProvider({ children }) {
   const [openWindow, setOpenWindow] = useState(null) // null = no window is open
   const close = () => setOpenWindow(null)
+  const openSignIn = () => setOpenWindow('sign-in')
+  const openSignUp = () => setOpenWindow('sign-up')
 
   return (
-    <WindowContext.Provider value={{ openSignIn: () => setOpenWindow('sign-in') }}>
+    <WindowContext.Provider value={{ openSignIn, openSignUp }}>
       {children}
       {openWindow === 'sign-in' && (
         <Window title="Sign In" onClose={close}>
-          <SignInForm onDone={close} />
+          <SignInForm onDone={close} onSwitch={openSignUp} />
+        </Window>
+      )}
+      {openWindow === 'sign-up' && (
+        <Window title="Create Account" onClose={close}>
+          <SignUpForm onDone={close} onSwitch={openSignIn} />
         </Window>
       )}
     </WindowContext.Provider>

@@ -13,7 +13,7 @@ export const metadata = {
 // The frame around every page: menu bar on top, the page itself, then the footer.
 // The menu bar floats over the page, so each page starts with "pt-24" (space on
 // top) to stay clear of it, as on the current site. WindowProvider lets any part
-// open the sign-in window over the page.
+// open a window, such as Sign In, over the page.
 export default function RootLayout({ children }) {
   return (
     <html lang="en">

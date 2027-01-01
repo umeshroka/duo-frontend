@@ -5,14 +5,7 @@ import { renderToString } from 'react-dom/server'
 import NavBar from '../components/NavBar'
 import WindowProvider from '../components/WindowProvider'
 import { startFakeApi } from './fakeApi'
-
-const HOUR = 3600
-const inSeconds = (seconds) => Math.floor(Date.now() / 1000) + seconds
-const MEI = { userId: 'u1', email: 'mei@example.com', firstName: '美玲', lastName: 'Tan' }
-
-// A login token in the API's shape. The signature is made up: only the API checks it.
-const tokenFor = (payload, exp = inSeconds(HOUR)) =>
-  ['x', Buffer.from(JSON.stringify({ payload, exp })).toString('base64url'), 'x'].join('.')
+import { MEI, inSeconds, tokenFor } from './visitor'
 
 const button = (name) => screen.queryByRole('button', { name })
 const signInWindow = () => screen.queryByRole('dialog', { name: 'Sign In' })
